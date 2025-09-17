@@ -38,6 +38,15 @@ function App() {
     setNewItem('');
   }
 
+  const findSubrray = (arrayItem, searchKey) => {
+    console.log(arrayItem);
+    //if(searchKey.length === 0) return true
+    if(arrayItem.length < searchKey.length) return false;
+    for(let i=0; i<searchKey.length; i++){
+      if(arrayItem[i] !== searchKey[i]) return false;
+    } return true;
+  }
+
   return (
     <div className="App">
       <Header title="Grocery List" />
@@ -51,7 +60,7 @@ function App() {
         setSearch={setSearch}
       />
       <Content
-        items={items.filter(item => ((item.item).toLowerCase()).includes(search.toLowerCase()))}
+        items={items.filter(item => (findSubrray((item.item).toLowerCase().toString(), search.toLowerCase())))}
         handleCheck={handleCheck}
         handleDelete={handleDelete}
       />
